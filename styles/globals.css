@@ -34,7 +34,7 @@
   a, button { -webkit-tap-highlight-color: transparent; }
 
   /* Every heading uses the display face, so sections never fall back to the body font. */
-  h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
+  h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; word-spacing: 0.1em; }
 }
 
 @layer components {
@@ -106,7 +106,7 @@
 
   .hero-title {
     font-weight: 600;
-    font-size: clamp(2rem, 9.6vw, 4.5rem);
+    font-size: clamp(1.75rem, 9.4vw, 4.5rem);
     line-height: 0.96;
     letter-spacing: -0.02em;
   }
