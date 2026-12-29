@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PageLink, projectImageTransition } from "@/components/page-link";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { BrandHero } from "@/components/brand-hero";
@@ -17,12 +17,6 @@ const ease = [0.16, 1, 0.3, 1] as const;
  */
 export function CaseStudy({ project, next }: { project: Project; next?: Project }) {
   const reduceMotion = useReducedMotion();
-
-  const reveal = (delay = 0) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.72, ease, delay: reduceMotion ? 0 : delay },
-  });
 
   const scrollReveal = {
     initial: reduceMotion ? false : { opacity: 0, y: 28 },
@@ -43,10 +37,10 @@ export function CaseStudy({ project, next }: { project: Project; next?: Project 
     <>
       <BrandHero
         before={
-          <Link className="mb-10 inline-flex w-fit items-center gap-2 text-sm font-medium text-text-primary underline-offset-4 hover:underline" href="/work">
+          <PageLink className="mb-10 inline-flex w-fit items-center gap-2 text-sm font-medium text-text-primary underline-offset-4 hover:underline" href="/work">
             <ArrowBack size={17} />
             All work
-          </Link>
+          </PageLink>
         }
         eyebrow={project.category}
         id="case-study-title"
@@ -57,9 +51,9 @@ export function CaseStudy({ project, next }: { project: Project; next?: Project 
 
       <section aria-label={`${project.name} preview`} className="panel">
         <div className="page-shell py-12 sm:py-16 lg:py-20">
-          <motion.div className="project-preview-link" {...reveal(0.4)}>
+          <div className="project-preview-link" data-project-image key={project.slug} style={{ viewTransitionName: projectImageTransition }}>
             <ProjectPreview image={project.image} />
-          </motion.div>
+          </div>
 
           <dl className="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
             {details.map((detail) => (
@@ -98,7 +92,7 @@ export function CaseStudy({ project, next }: { project: Project; next?: Project 
                   </div>
 
                   <div className="lg:col-span-8 lg:col-start-5">
-                    <h2 className="font-display text-[clamp(2rem,4.6vw,4.25rem)] font-bold leading-[0.92] tracking-[-0.025em] text-text-primary">
+                    <h2 className="font-display text-[clamp(2rem,4.6vw,4.25rem)] font-semibold leading-[0.92] tracking-[-0.025em] text-text-primary">
                       {section.heading}
                     </h2>
                     <p className="mt-8 max-w-2xl text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">{section.body}</p>
@@ -115,23 +109,23 @@ export function CaseStudy({ project, next }: { project: Project; next?: Project 
             <motion.div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-20" {...scrollReveal}>
               <div>
                 <p className="eyebrow">Next project</p>
-                <h2 className="mt-6 font-display text-[clamp(2.4rem,11vw,3.4rem)] lg:text-[clamp(2.4rem,4.2vw,4rem)] font-bold uppercase leading-[0.84] tracking-[-0.03em] text-text-primary">
+                <h2 className="mt-6 font-display text-[clamp(2.4rem,11vw,3.4rem)] lg:text-[clamp(2.4rem,4.2vw,4rem)] font-semibold uppercase leading-[0.92] tracking-[-0.02em] text-text-primary">
                   {next.name}
                 </h2>
                 <p className="mt-6 max-w-sm text-base leading-7 text-text-secondary">{next.description}</p>
-                <Link className="project-link mt-8" href={next.href}>
+                <PageLink className="project-link mt-8" href={next.href}>
                   View project
                   <ArrowOut size={17} />
-                </Link>
+                </PageLink>
               </div>
 
-              <Link aria-label={`View ${next.name}`} className="project-preview-link group" href={next.href}>
-                <ProjectPreview image={next.image} />
+              <PageLink aria-label={`View ${next.name}`} className="project-preview-link group" href={next.href}>
+                <div data-project-image><ProjectPreview image={next.image} /></div>
                 
                 <span aria-hidden="true" className="project-preview-arrow">
                   <ArrowOut size={21} />
                 </span>
-              </Link>
+              </PageLink>
             </motion.div>
           </div>
         </section>

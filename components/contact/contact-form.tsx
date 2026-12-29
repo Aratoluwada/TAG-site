@@ -14,11 +14,22 @@ type Status = "idle" | "sending" | "success" | "error";
 const field =
   "mt-3 block w-full rounded-control border bg-background px-4 py-3.5 text-base text-text-primary placeholder:text-text-secondary/60 transition-colors duration-200 hover:border-white/25 focus:border-brand-soft focus:outline-none focus:ring-2 focus:ring-brand";
 
-const fieldOrder = ["name", "email", "services", "message"] as const;
+/** One question at a time. Each step lists the fields it checks before moving on. */
+const steps = [
+  { title: "What do you need?", fields: ["services"] },
+  { title: "Tell us about your project.", fields: ["message"] },
+  { title: "Where should we reply?", fields: ["name", "email", "organization"] },
+] as const;
+
+const fieldOrder = steps.flatMap((step) => [...step.fields]);
+const lastStep = steps.length - 1;
 
 export function ContactForm() {
   const reduceMotion = useReducedMotion();
   const successRef = useRef<HTMLHeadingElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const stepTitleRef = useRef<HTMLHeadingElement>(null);
+  const [step, setStep] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ContactErrors>({});
   const [sentTo, setSentTo] = useState({ name: "", email: "" });
@@ -27,9 +38,18 @@ export function ContactForm() {
     if (status === "success") successRef.current?.focus();
   }, [status]);
 
-  function focusFirstError(form: HTMLFormElement, found: ContactErrors) {
+  /** Opens the step holding the first problem and puts the cursor on it. */
+  function showFirstError(found: ContactErrors) {
     const first = fieldOrder.find((key) => found[key]);
-    if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+    if (!first) return;
+    setStep(steps.findIndex((item) => (item.fields as readonly string[]).includes(first)));
+    window.setTimeout(() => formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus(), 0);
+  }
+
+  function goTo(next: number) {
+    setErrors({});
+    setStep(next);
+    window.setTimeout(() => stepTitleRef.current?.focus(), 0);
   }
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -48,10 +68,20 @@ export function ContactForm() {
     };
 
     const result = validateContact(payload);
+
+    if (step < lastStep) {
+      const found: ContactErrors = {};
+      if (!result.ok) for (const key of steps[step].fields) if (result.errors[key]) found[key] = result.errors[key];
+      if (Object.keys(found).length === 0) return goTo(step + 1);
+      setErrors(found);
+      showFirstError(found);
+      return;
+    }
+
     if (!result.ok) {
       setErrors(result.errors);
       setStatus("idle");
-      focusFirstError(form, result.errors);
+      showFirstError(result.errors);
       return;
     }
 
@@ -69,6 +99,7 @@ export function ContactForm() {
       if (response.ok && body?.ok) {
         setSentTo({ name: result.value.name, email: result.value.email });
         setStatus("success");
+        setStep(0);
         form.reset();
         return;
       }
@@ -76,7 +107,7 @@ export function ContactForm() {
       if (response.status === 400 && body?.errors) {
         setErrors(body.errors);
         setStatus("idle");
-        focusFirstError(form, body.errors);
+        showFirstError(body.errors);
         return;
       }
 
@@ -98,7 +129,7 @@ export function ContactForm() {
         >
           <p className="eyebrow">Message sent</p>
           <h2
-            className="mt-5 font-display text-4xl font-bold leading-[0.95] tracking-[-0.025em] text-text-primary outline-none sm:text-5xl"
+            className="mt-5 font-display text-4xl font-semibold leading-[0.95] tracking-[-0.025em] text-text-primary outline-none sm:text-5xl"
             ref={successRef}
             tabIndex={-1}
           >
@@ -118,16 +149,71 @@ export function ContactForm() {
           </div>
         </motion.div>
       ) : (
-        <form noValidate onSubmit={onSubmit}>
-          <p className="eyebrow">Project enquiry</p>
-          <h2 className="mt-5 font-display text-3xl font-bold leading-[0.95] tracking-[-0.025em] text-text-primary sm:text-4xl">
-            Tell us about it.
+        <form noValidate onSubmit={onSubmit} ref={formRef}>
+          <div className="flex items-center gap-4">
+            <p className="shrink-0 text-sm font-semibold text-text-secondary">Step {step + 1} of {steps.length}</p>
+            <span aria-hidden="true" className="h-0.5 w-full bg-border">
+              <span className="block h-full origin-left bg-brand-soft transition-transform duration-500 ease-out" style={{ transform: `scaleX(${(step + 1) / steps.length})` }} />
+            </span>
+          </div>
+          <h2
+            className="mt-8 max-w-lg font-display text-3xl font-semibold leading-[1] tracking-[-0.02em] text-text-primary outline-none sm:text-5xl"
+            ref={stepTitleRef}
+            tabIndex={-1}
+          >
+            {steps[step].title}
           </h2>
-          <p className="mt-4 max-w-md text-base leading-7 text-text-secondary">
-            A few details is plenty. We&apos;ll ask for the rest.
-          </p>
 
-          <div className="mt-10 grid gap-7 sm:grid-cols-2">
+          {/* Every step stays in the page, so nothing typed is lost when moving back and forth. */}
+          <div className="mt-9 sm:min-h-64">
+          <div hidden={step !== 0}>
+          <fieldset
+            aria-describedby={errors.services ? "contact-services-error" : undefined}
+            className="min-w-0"
+          >
+            <legend className="sr-only">What do you need?</legend>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              {contactServices.map((service) => (
+                <label className="cursor-pointer" key={service}>
+                  <input
+                    aria-invalid={Boolean(errors.services)}
+                    className="peer sr-only"
+                    name="services"
+                    type="checkbox"
+                    value={service}
+                  />
+                  <span
+                    className={cn(
+                      "block rounded-full border px-5 py-3.5 text-base text-text-primary/90 transition-colors duration-200 hover:border-white/30 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-text-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-brand",
+                      errors.services ? "border-red-400/70" : "border-border",
+                    )}
+                  >
+                    {service}
+                  </span>
+                </label>
+              ))}
+            </div>
+            {errors.services && <p className="mt-3 text-sm text-red-300" id="contact-services-error">{errors.services}</p>}
+          </fieldset>
+          </div>
+          <div hidden={step !== 1}>
+          <div>
+            <label className="sr-only" htmlFor="contact-message">Tell us about your project</label>
+            <textarea
+              aria-describedby={errors.message ? "contact-message-error" : undefined}
+              aria-invalid={Boolean(errors.message)}
+              className={cn(field, "min-h-40 resize-y leading-7", errors.message ? "border-red-400/70" : "border-border")}
+              id="contact-message"
+              maxLength={limits.message}
+              name="message"
+              placeholder="What are you building, who is it for, and when would you like it live?"
+              rows={6}
+            />
+            {errors.message && <p className="mt-2 text-sm text-red-300" id="contact-message-error">{errors.message}</p>}
+          </div>
+          </div>
+          <div hidden={step !== 2}>
+          <div className="grid gap-7 sm:grid-cols-2">
             <div>
               <label className="eyebrow" htmlFor="contact-name">Your name</label>
               <input
@@ -178,49 +264,7 @@ export function ContactForm() {
               )}
             </div>
           </div>
-
-          <fieldset
-            aria-describedby={errors.services ? "contact-services-error" : undefined}
-            className="mt-9 min-w-0"
-          >
-            <legend className="eyebrow">What do you need?</legend>
-            <div className="mt-4 flex flex-wrap gap-2.5">
-              {contactServices.map((service) => (
-                <label className="cursor-pointer" key={service}>
-                  <input
-                    aria-invalid={Boolean(errors.services)}
-                    className="peer sr-only"
-                    name="services"
-                    type="checkbox"
-                    value={service}
-                  />
-                  <span
-                    className={cn(
-                      "block rounded-full border px-4 py-3 text-sm text-text-primary/90 transition-colors duration-200 hover:border-white/30 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-text-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-brand",
-                      errors.services ? "border-red-400/70" : "border-border",
-                    )}
-                  >
-                    {service}
-                  </span>
-                </label>
-              ))}
-            </div>
-            {errors.services && <p className="mt-3 text-sm text-red-300" id="contact-services-error">{errors.services}</p>}
-          </fieldset>
-
-          <div className="mt-9">
-            <label className="eyebrow" htmlFor="contact-message">Tell us about your project</label>
-            <textarea
-              aria-describedby={errors.message ? "contact-message-error" : undefined}
-              aria-invalid={Boolean(errors.message)}
-              className={cn(field, "min-h-40 resize-y leading-7", errors.message ? "border-red-400/70" : "border-border")}
-              id="contact-message"
-              maxLength={limits.message}
-              name="message"
-              placeholder="What are you building, who is it for, and when would you like it live?"
-              rows={6}
-            />
-            {errors.message && <p className="mt-2 text-sm text-red-300" id="contact-message-error">{errors.message}</p>}
+          </div>
           </div>
 
           {/* Honeypot: invisible to people and screen readers, tempting to bots. */}
@@ -246,16 +290,15 @@ export function ContactForm() {
             </div>
           )}
 
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <Button
-              aria-disabled={sending}
-              className="w-full disabled:pointer-events-none disabled:opacity-60 sm:w-auto"
-              disabled={sending}
-              type="submit"
-            >
-              {sending ? "Sending…" : "Send message"} {!sending && <ArrowOut size={16} />}
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            {step > 0 && (
+              <button className="button button-secondary" disabled={sending} onClick={() => goTo(step - 1)} type="button">Back</button>
+            )}
+            <Button aria-disabled={sending} className="grow disabled:pointer-events-none disabled:opacity-60 sm:grow-0" disabled={sending} type="submit">
+              {step < lastStep ? "Next" : sending ? "Sending…" : "Send message"}
+              {step === lastStep && !sending && <ArrowOut size={16} />}
             </Button>
-            <p className="text-sm text-text-secondary">We&apos;ll reply to the email you give us.</p>
+            {step === lastStep && <p className="basis-full text-sm text-text-secondary">We&apos;ll reply to the email you give us.</p>}
           </div>
         </form>
       )}

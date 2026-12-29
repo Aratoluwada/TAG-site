@@ -10,7 +10,7 @@ export function LegalPage({ id, title, updated, sections }: { id: string; title:
         <div className="max-w-3xl space-y-12">
           {sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-text-primary sm:text-3xl">{section.heading}</h2>
+              <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-text-primary sm:text-3xl">{section.heading}</h2>
               {section.body.map((paragraph) => (
                 <p className="mt-4 text-base leading-7 text-text-secondary [overflow-wrap:anywhere] sm:text-lg sm:leading-8" key={paragraph}>{paragraph}</p>
               ))}

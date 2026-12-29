@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
+import { RevealText } from "@/components/reveal-text";
 import { cn } from "@/lib/utils";
 
 const reveal = (delay: number) => ({
@@ -16,7 +17,7 @@ type BrandHeroProps = {
   eyebrow: string;
   /** Each entry is its own line. */
   title: readonly string[];
-  /** Home fills the screen; inner pages are shorter. */
+  /** Fills the screen. */
   tall?: boolean;
   before?: ReactNode;
   children?: ReactNode;
@@ -34,16 +35,14 @@ export function BrandHero({ id, eyebrow, title, tall = false, before, children }
         <motion.p className="eyebrow mb-7" {...reveal(0.04)}>{eyebrow}</motion.p>
         <h1
           className={cn(
-            "font-display font-bold uppercase leading-[0.84] tracking-[-0.03em] text-text-primary",
+            "font-display font-semibold uppercase leading-[0.9] tracking-[-0.02em] text-text-primary",
             tall
-              ? "text-[clamp(3rem,14.5vw,5.5rem)] sm:text-[clamp(3.5rem,10.4vw,9.5rem)]"
-              : "text-[clamp(2.6rem,13.5vw,5rem)] sm:text-[clamp(3.2rem,9.6vw,8.5rem)]",
+              ? "text-[clamp(2.5rem,12vw,5rem)] sm:text-[clamp(3.5rem,9.4vw,8.75rem)]"
+              : "text-[clamp(2.25rem,11vw,4.5rem)] sm:text-[clamp(3rem,8.6vw,7.75rem)]",
           )}
           id={id}
         >
-          {title.map((line, index) => (
-            <motion.span className="block" key={line} {...reveal(0.1 + index * 0.07)}>{line}</motion.span>
-          ))}
+          <RevealText lines={title} onLoad />
         </h1>
         {children && <motion.div className="mt-10 lg:mt-12" {...reveal(0.28)}>{children}</motion.div>}
       </div>

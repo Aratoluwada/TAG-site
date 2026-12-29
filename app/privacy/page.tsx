@@ -18,6 +18,7 @@ const sections = [
     heading: "Who handles it",
     body: [
       "The form is delivered to our email inbox by Resend, an email service. Our website host and email provider also process data as part of running those services, including basic technical logs such as IP addresses.",
+      "Our heading font loads from Fontshare, so your browser connects to their servers when you open the site.",
       "If you contact us on WhatsApp or LinkedIn, their own privacy policies apply to that conversation.",
     ],
   },

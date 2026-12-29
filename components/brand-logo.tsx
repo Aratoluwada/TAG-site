@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PageLink } from "@/components/page-link";
 
 import { cn } from "@/lib/utils";
 
@@ -26,7 +26,7 @@ type BrandLogoProps = {
 /** Mark plus wordmark, in white. */
 export function BrandLogo({ className, size = "header" }: BrandLogoProps) {
   return (
-    <Link aria-label="TAG Studio home" className={cn("inline-flex shrink-0 items-center text-white", className)} href="/">
+    <PageLink aria-label="TAG Studio home" className={cn("inline-flex shrink-0 items-center text-white", className)} href="/">
       <svg
         aria-hidden="true"
         className={cn("w-auto", size === "footer" ? "h-16 sm:h-20" : "h-9 sm:h-10")}
@@ -37,6 +37,6 @@ export function BrandLogo({ className, size = "header" }: BrandLogoProps) {
         <path d={markPath} />
         <path d={wordPath} />
       </svg>
-    </Link>
+    </PageLink>
   );
 }

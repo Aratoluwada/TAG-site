@@ -38,7 +38,7 @@ export function ServiceSection({ service, index }: { service: ServiceSectionData
           </div>
 
           <h2
-            className="mt-6 font-display text-[clamp(2.2rem,11.5vw,3.4rem)] font-bold uppercase leading-[0.84] tracking-[-0.03em] text-text-primary lg:text-[clamp(2.4rem,3.9vw,4rem)]"
+            className="mt-6 font-display text-[clamp(2.2rem,11.5vw,3.4rem)] font-semibold uppercase leading-[0.92] tracking-[-0.02em] text-text-primary lg:text-[clamp(2.4rem,3.9vw,4rem)]"
             id={titleId}
           >
             {service.title}

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PageLink } from "@/components/page-link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
@@ -21,16 +21,16 @@ export function SiteHeader() {
         <BrandLogo />
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 text-sm text-text-secondary md:flex">
           {navigation.map((item) => (
-            <Link aria-current={isCurrent(item.href) ? "page" : undefined}
+            <PageLink aria-current={isCurrent(item.href) ? "page" : undefined}
               className="py-2 decoration-2 underline-offset-8 hover:text-text-primary hover:underline aria-[current=page]:text-text-primary aria-[current=page]:underline"
               href={item.href} key={item.href}>
               {item.label}
-            </Link>
+            </PageLink>
           ))}
         </nav>
-        <Link className={cn(buttonVariants({ variant: "primary", size: "sm" }), "hidden md:inline-flex")} href="/contact">
+        <PageLink className={cn(buttonVariants({ variant: "primary", size: "sm" }), "hidden md:inline-flex")} href="/contact">
           Let&apos;s build <ArrowOut size={14} />
-        </Link>
+        </PageLink>
         <button
           aria-controls="mobile-navigation"
           aria-expanded={isOpen}
@@ -55,18 +55,18 @@ export function SiteHeader() {
       >
         <div className="page-shell flex flex-col py-4">
           {navigation.map((item) => (
-            <Link
-              className="border-b border-border py-4 font-display text-[1.875rem] font-bold uppercase leading-none tracking-[-0.02em] text-text-primary "
+            <PageLink
+              className="border-b border-border py-4 font-display text-[1.875rem] font-semibold uppercase leading-none tracking-[-0.02em] text-text-primary "
               href={item.href}
               key={item.href}
               onClick={() => setIsOpen(false)}
             >
               {item.label}
-            </Link>
+            </PageLink>
           ))}
-          <Link className={cn(buttonVariants({ variant: "primary" }), "mt-6 w-full")} href="/contact" onClick={() => setIsOpen(false)}>
+          <PageLink className={cn(buttonVariants({ variant: "primary" }), "mt-6 w-full")} href="/contact" onClick={() => setIsOpen(false)}>
             Let&apos;s build <ArrowOut size={14} />
-          </Link>
+          </PageLink>
         </div>
       </nav>
     </header>

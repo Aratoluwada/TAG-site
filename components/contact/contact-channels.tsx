@@ -34,7 +34,7 @@ export function ContactChannels() {
         whileInView={{ opacity: 1, y: 0 }}
       >
         <p className="eyebrow">Prefer to talk?</p>
-        <h2 className="mt-5 max-w-sm font-display text-[clamp(2rem,9vw,2.75rem)] font-bold leading-[0.95] tracking-[-0.025em] text-text-primary sm:text-4xl lg:text-5xl">
+        <h2 className="mt-5 max-w-sm font-display text-[clamp(2rem,9vw,2.75rem)] font-semibold leading-[0.95] tracking-[-0.025em] text-text-primary sm:text-4xl lg:text-5xl">
           Message us directly.
         </h2>
         <p className="mt-6 max-w-sm text-base leading-7 text-text-secondary">

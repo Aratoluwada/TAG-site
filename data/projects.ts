@@ -19,6 +19,8 @@ export type Project = {
   filters: ProjectFilter[];
   /** Shown on the home page. */
   featured?: boolean;
+  /** Dark background for the home page card, taken from the project's own colours. */
+  tone?: string;
   technologies?: string[];
   /** What was delivered, shown on the project page. */
   services?: string[];
@@ -47,6 +49,7 @@ export const projects: Project[] = [
     image: { src: "/images/work/royalty-hall-schools.webp", alt: "Royalty Hall Schools home page with a photo of the school building" },
     filters: ["Websites", "Schools"],
     featured: true,
+    tone: "#260a45",
     services: ["Design", "Website", "Online registration"],
     technologies: ["HTML", "CSS", "JavaScript", "Bootstrap"],
     liveUrl: "https://royaltyhallschools.vercel.app",
@@ -68,6 +71,7 @@ export const projects: Project[] = [
     image: { src: "/images/work/city-harvest-church.webp", alt: "City Harvest Church home page with a worship leader on stage" },
     filters: ["Websites", "Churches"],
     featured: true,
+    tone: "#0a3320",
     services: ["Design", "Website"],
     technologies: ["Astro", "CSS", "TypeScript"],
     liveUrl: "https://cityharvestchurchabk.vercel.app",
@@ -88,6 +92,7 @@ export const projects: Project[] = [
     image: { src: "/images/work/ajuju.webp", alt: "Ajuju welcome screen in lime green with game stickers" },
     filters: ["Web apps"],
     featured: true,
+    tone: "#2b3a0c",
     services: ["Product design", "Web app"],
     technologies: ["Next.js", "TypeScript", "Supabase"],
     liveUrl: "https://ajuju.pxxlspace.cv",
@@ -109,6 +114,7 @@ export const projects: Project[] = [
     image: { src: "/images/work/safeclaim.webp", alt: "SafeClaim AI home page with the headline The trusted neighbour with the receipts" },
     filters: ["Web apps", "Hackathons"],
     featured: true,
+    tone: "#3a2413",
     services: ["Interface design", "Front end"],
     technologies: ["React", "Vite", "FastAPI"],
     liveUrl: "https://safeclaim.vercel.app",

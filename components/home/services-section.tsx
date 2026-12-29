@@ -1,49 +1,80 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
+import { useState } from "react";
 
+import { PageLink } from "@/components/page-link";
+import { RevealText } from "@/components/reveal-text";
+import { ArrowOut } from "@/components/ui/icons";
 import { services } from "@/data/home";
+import { getProject } from "@/data/projects";
+import { cn } from "@/lib/utils";
 
+/** Services as rows that open to show what's included and a real project. */
 export function ServicesSection() {
-  const reduceMotion = useReducedMotion();
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section aria-labelledby="services-title" className="section overflow-hidden">
+    <section aria-labelledby="services-title" className="section">
       <div className="page-shell">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          viewport={{ once: true, amount: 0.4 }}
-          whileInView={{ opacity: 1, y: 0 }}
-        >
-          <p className="eyebrow">What we do</p>
-          <h2 className="mt-5 max-w-4xl font-display text-[clamp(3rem,7.4vw,7rem)] font-bold uppercase leading-[0.86] tracking-[-0.03em] text-text-primary" id="services-title">
-            Four things we do well.
-          </h2>
-        </motion.div>
+        <h2 className="display-title" id="services-title"><RevealText lines={["Four things", "we do well."]} /></h2>
 
-        <div className="mt-16 border-b border-border sm:mt-24">
-          {services.map((service, index) => (
-            <motion.article
-              className="relative grid gap-7 overflow-hidden border-t border-border py-8 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-8 sm:py-11 lg:grid-cols-[4.5rem_minmax(16rem,1.35fr)_minmax(0,1.1fr)_minmax(18rem,1fr)] lg:items-start"
-              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-              key={service.number}
-              transition={{ duration: 0.55, delay: reduceMotion ? 0 : index * 0.07, ease: [0.16, 1, 0.3, 1] }}
-              viewport={{ once: true, amount: 0.18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-            >
-              <p className="font-display text-sm text-text-secondary">{service.number}</p>
-              <h3 className="font-display text-4xl font-bold uppercase leading-none tracking-[-0.025em] text-text-primary sm:text-5xl lg:text-[clamp(2rem,3.6vw,3.5rem)]">
-                {service.title}
-              </h3>
-              <div className="lg:pt-1">
-                <p className="max-w-sm text-sm leading-6 text-text-secondary sm:text-base">{service.description}</p>
-                <ul className="mt-6 flex max-w-lg flex-wrap gap-x-4 gap-y-2 text-sm text-text-primary/80" aria-label={`${service.title} services`}>
-                  {service.offerings.map((offering) => <li key={offering}>{offering}</li>)}
-                </ul>
+        <div className="mt-14 border-b border-border sm:mt-20">
+          {services.map((service, index) => {
+            const isOpen = open === index;
+            const example = getProject(service.example);
+
+            return (
+              <div className="border-t border-border" key={service.title}>
+                <h3>
+                  <button
+                    aria-controls={`service-panel-${index}`}
+                    aria-expanded={isOpen}
+                    className={cn(
+                      "flex w-full items-center justify-between gap-6 py-6 text-left font-display text-[clamp(1.75rem,8vw,2.75rem)] font-semibold uppercase leading-none tracking-[-0.015em] transition-colors duration-300 sm:py-8 lg:text-[clamp(3rem,5vw,5rem)]",
+                      isOpen ? "text-text-primary" : "text-text-secondary hover:text-text-primary",
+                    )}
+                    id={`service-button-${index}`}
+                    onClick={() => setOpen(isOpen ? null : index)}
+                    type="button"
+                  >
+                    {service.title}
+                    <span aria-hidden="true" className={cn("service-toggle", isOpen && "is-open")} />
+                  </button>
+                </h3>
+
+                <div
+                  aria-labelledby={`service-button-${index}`}
+                  className={cn("service-panel", isOpen && "is-open")}
+                  id={`service-panel-${index}`}
+                  role="region"
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="grid gap-8 pb-10 md:grid-cols-[1fr_1fr] md:gap-14 lg:pb-14">
+                      <div>
+                        <p className="max-w-md text-lg leading-8 text-text-primary sm:text-xl">{service.description}</p>
+                        <ul aria-label={`${service.title} services`} className="mt-6 flex flex-wrap gap-2.5">
+                          {service.offerings.map((offering) => (
+                            <li className="rounded-full border border-border px-4 py-2 text-sm text-text-primary/90" key={offering}>{offering}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      {example && (
+                        <PageLink className="group block" href={example.href}>
+                          <span className="relative block aspect-[16/9] overflow-hidden rounded-card bg-surface" data-project-image>
+                            <Image alt={example.image.alt} className="object-cover object-top" fill sizes="(min-width: 768px) 45vw, 100vw" src={example.image.src} />
+                          </span>
+                          <span className="mt-4 flex items-center gap-2 text-sm font-medium text-text-primary underline-offset-4 group-hover:underline">
+                            See it in {example.name} <ArrowOut size={15} />
+                          </span>
+                        </PageLink>
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
-            </motion.article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

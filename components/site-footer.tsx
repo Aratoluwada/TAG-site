@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PageLink } from "@/components/page-link";
 
 import { BrandLogo } from "@/components/brand-logo";
 import { contact, emailHref, whatsappHref } from "@/data/contact";
@@ -21,7 +21,7 @@ export function SiteFooter() {
             <p className="eyebrow">Pages</p>
             <ul className="mt-5 space-y-3 text-text-primary">
               {navigation.map((item) => (
-                <li key={item.href}><Link className={link} href={item.href}>{item.label}</Link></li>
+                <li key={item.href}><PageLink className={link} href={item.href}>{item.label}</PageLink></li>
               ))}
             </ul>
           </nav>
@@ -37,8 +37,8 @@ export function SiteFooter() {
         <div className="flex flex-col gap-4 border-t border-border py-6 text-sm text-text-secondary sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} TAG Studio. All rights reserved.</p>
           <div className="flex gap-6">
-            <Link className={link} href="/privacy">Privacy</Link>
-            <Link className={link} href="/terms">Terms</Link>
+            <PageLink className={link} href="/privacy">Privacy</PageLink>
+            <PageLink className={link} href="/terms">Terms</PageLink>
           </div>
         </div>
       </div>

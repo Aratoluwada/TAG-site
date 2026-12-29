@@ -1,3 +1,10 @@
+"use client";
+
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+
+import { RevealText } from "@/components/reveal-text";
+
 const steps = [
   { title: "Discover", body: "We start with your idea, the people it is for, and what a good result looks like to you." },
   { title: "Design", body: "You see the direction before we write the code, so changes are easy while they are still cheap." },
@@ -9,20 +16,30 @@ export function ProcessSection() {
   return (
     <section aria-labelledby="process-title" className="section">
       <div className="page-shell">
-        <p className="eyebrow">How we work</p>
-        <h2 className="mt-5 font-display text-[clamp(2.6rem,11vw,4rem)] font-bold uppercase leading-[0.88] tracking-[-0.03em] text-text-primary lg:text-[clamp(4rem,5.6vw,5.5rem)]" id="process-title">
-          From idea to launch.
-        </h2>
-        <ol className="mt-14 border-t border-border sm:mt-20">
-          {steps.map((step, index) => (
-            <li className="grid gap-3 border-b border-border py-7 sm:grid-cols-[4rem_1fr_1.2fr] sm:items-baseline sm:gap-8 sm:py-9" key={step.title}>
-              <span className="font-display text-sm text-text-secondary">0{index + 1}</span>
-              <h3 className="font-display text-3xl font-bold tracking-[-0.025em] text-text-primary sm:text-4xl">{step.title}</h3>
-              <p className="max-w-xl text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">{step.body}</p>
-            </li>
-          ))}
+        <h2 className="display-title" id="process-title"><RevealText lines={["From idea", "to launch."]} /></h2>
+        <ol className="mt-14 sm:mt-20">
+          {steps.map((step) => <Step key={step.title} {...step} />)}
         </ol>
       </div>
     </section>
+  );
+}
+
+/** Lights up, and its line fills with purple, as it reaches the middle of the screen. */
+function Step({ title, body }: { title: string; body: string }) {
+  const ref = useRef<HTMLLIElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "start 0.5"] });
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.45, 1]);
+
+  return (
+    <li className="relative border-t border-border" ref={ref}>
+      <motion.span aria-hidden="true" className="absolute inset-x-0 -top-px h-0.5 origin-left bg-brand-soft" style={{ scaleX: scrollYProgress }} />
+      <motion.div className="grid gap-4 py-9 sm:py-12 md:grid-cols-[1.2fr_1fr] md:items-end md:gap-14" style={{ opacity }}>
+        <h3 className="font-display text-[clamp(2.75rem,14vw,4.5rem)] font-semibold uppercase leading-[0.9] tracking-[-0.02em] text-text-primary lg:text-[clamp(4.5rem,8.5vw,8.5rem)]">
+          {title}
+        </h3>
+        <p className="max-w-lg text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">{body}</p>
+      </motion.div>
+    </li>
   );
 }

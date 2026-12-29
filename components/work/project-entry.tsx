@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { PageLink } from "@/components/page-link";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { ProjectPreview } from "@/components/home/project-preview";
@@ -35,13 +35,13 @@ export function ProjectEntry({ project, index }: ProjectEntryProps) {
       transition={{ duration: reduceMotion ? 0 : 0.7, ease }}
     >
       <div className={cn("col-span-12 lg:col-span-10", offset && "lg:col-start-3")}>
-        <Link aria-label={`View ${project.name}`} className="project-preview-link group" href={project.href}>
-          <ProjectPreview image={project.image} />
+        <PageLink aria-label={`View ${project.name}`} className="project-preview-link group" href={project.href}>
+          <div data-project-image><ProjectPreview image={project.image} /></div>
           
           <span aria-hidden="true" className="project-preview-arrow">
             <ArrowOut size={21} />
           </span>
-        </Link>
+        </PageLink>
 
         <div className="mt-8 grid gap-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-12 lg:mt-10">
           <div>
@@ -54,7 +54,7 @@ export function ProjectEntry({ project, index }: ProjectEntryProps) {
             </div>
 
             <h2
-              className="mt-6 font-display text-[clamp(2.4rem,11vw,3.4rem)] md:text-[clamp(2.4rem,5.4vw,5rem)] font-bold uppercase leading-[0.84] tracking-[-0.03em] text-text-primary"
+              className="mt-6 font-display text-[clamp(2.4rem,11vw,3.4rem)] md:text-[clamp(2.4rem,5.4vw,5rem)] font-semibold uppercase leading-[0.92] tracking-[-0.02em] text-text-primary"
               id={`project-${project.slug}`}
             >
               {project.name}
@@ -83,10 +83,10 @@ export function ProjectEntry({ project, index }: ProjectEntryProps) {
               </ul>
             )}
 
-            <Link className="project-link mt-8" href={project.href}>
+            <PageLink className="project-link mt-8" href={project.href}>
               View project
               <ArrowOut size={17} />
-            </Link>
+            </PageLink>
           </div>
         </div>
       </div>
