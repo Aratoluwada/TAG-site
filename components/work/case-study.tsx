@@ -50,6 +50,7 @@ export function CaseStudy({ project, next }: { project: Project; next?: Project 
         }
         eyebrow={project.category}
         id="case-study-title"
+        mark={false}
         title={[project.name]}
       >
         <p className="max-w-[36rem] text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">{project.description}</p>

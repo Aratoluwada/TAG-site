@@ -32,7 +32,7 @@ export function ServiceSection({ service, index }: { service: ServiceSectionData
       <div className="page-shell grid gap-12 py-20 sm:gap-16 sm:py-28 lg:grid-cols-12 lg:gap-12 lg:py-36">
         <motion.div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" {...reveal()}>
           <div className="flex items-center gap-4">
-            <span className="font-display text-xs tracking-[0.14em] text-brand-soft">{service.number}</span>
+            <span className="font-display text-xs tracking-[0.14em] text-text-secondary">{service.number}</span>
             <span className="h-px w-8 bg-border" />
             <p className="eyebrow">Service</p>
           </div>

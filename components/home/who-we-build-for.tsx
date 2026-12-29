@@ -1,9 +1,8 @@
 const audiences = ["Schools", "Churches", "Businesses", "NGOs", "Startups", "Organizations", "Individuals"];
 
-/** A full purple band in the middle of the page, so the colour carries between the hero and the close. */
 export function WhoWeBuildFor() {
   return (
-    <section aria-labelledby="audience-title" className="on-brand">
+    <section aria-labelledby="audience-title" className="border-y border-border bg-background-secondary">
       <div className="page-shell grid gap-12 py-20 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-36">
         <div>
           <p className="eyebrow" id="audience-title">Who we build for</p>

@@ -106,7 +106,7 @@ export function FeaturedWork() {
           viewport={{ once: true, amount: 0.5 }}
           whileInView={{ opacity: 1 }}
         >
-          <Link className={buttonVariants({ variant: "brand" })} href="/work">
+          <Link className={buttonVariants({ variant: "primary" })} href="/work">
             View all {projects.length} projects <ArrowOut size={16} />
           </Link>
         </motion.div>

@@ -28,7 +28,7 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow">What we do</p>
             <h2 className="mt-5 font-display text-[clamp(2.6rem,11vw,4rem)] font-bold uppercase leading-[0.88] tracking-[-0.03em] text-text-primary lg:text-[clamp(4rem,5.6vw,5.5rem)]" id="story-title">
-              Good work deserves <span className="text-brand-soft">a good home.</span>
+              Good work deserves a good home.
             </h2>
           </div>
           <div className="space-y-6 text-lg leading-8 text-text-secondary sm:text-xl sm:leading-9 lg:pt-10">
@@ -51,7 +51,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section aria-labelledby="principles-title" className="on-brand">
+      <section aria-labelledby="principles-title" className="border-y border-border bg-background-secondary">
         <div className="page-shell py-20 sm:py-28 lg:py-36">
           <p className="eyebrow">What we hold to</p>
           <h2 className="mt-5 max-w-4xl font-display text-[clamp(2.6rem,11vw,4rem)] font-bold uppercase leading-[0.88] tracking-[-0.03em] text-text-primary lg:text-[clamp(4rem,5.6vw,5.5rem)]" id="principles-title">Three habits, every project.</h2>
@@ -71,7 +71,7 @@ export default function AboutPage() {
         <div className="page-shell">
           <p className="eyebrow">Who we are</p>
           <h2 className="mt-5 font-display text-[clamp(2.6rem,11vw,4rem)] font-bold uppercase leading-[0.88] tracking-[-0.03em] text-text-primary lg:text-[clamp(4rem,5.6vw,5.5rem)]" id="team-title">
-            The people <span className="text-brand-soft">behind it.</span>
+            The people behind it.
           </h2>
           <ul className="mt-14 grid gap-6 sm:mt-20 sm:grid-cols-2">
             {team.map((member) => (

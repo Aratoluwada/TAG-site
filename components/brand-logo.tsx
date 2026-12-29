@@ -23,7 +23,7 @@ type BrandLogoProps = {
   size?: "header" | "footer";
 };
 
-/** Mark plus wordmark. Always white, because it only ever sits on brand purple. */
+/** Mark plus wordmark, in white. */
 export function BrandLogo({ className, size = "header" }: BrandLogoProps) {
   return (
     <Link aria-label="TAG Studio home" className={cn("inline-flex shrink-0 items-center text-white", className)} href="/">

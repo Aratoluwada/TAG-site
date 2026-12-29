@@ -19,18 +19,26 @@ type BrandHeroProps = {
   title: readonly string[];
   /** Home fills the screen; inner pages are shorter. */
   tall?: boolean;
+  /** Project pages turn the mark off so long titles stay clear. */
+  mark?: boolean;
   before?: ReactNode;
   children?: ReactNode;
 };
 
-/** The solid purple block that opens every page, with the TAG mark cropped into the corner. */
-export function BrandHero({ id, eyebrow, title, tall = false, before, children }: BrandHeroProps) {
+/** Opens every page: dark, with the TAG mark in brand purple cropped into the corner. */
+export function BrandHero({ id, eyebrow, title, tall = false, mark = true, before, children }: BrandHeroProps) {
   return (
     <section
       aria-labelledby={id}
-      className={cn("on-brand relative isolate flex overflow-hidden", tall ? "min-h-[calc(100svh-5rem)]" : "min-h-[calc(74svh-5rem)]")}
+      className={cn("relative isolate flex overflow-hidden", tall ? "min-h-[calc(100svh-5rem)]" : "min-h-[calc(74svh-5rem)]")}
     >
-      <BrandMark className="pointer-events-none absolute -bottom-[14%] -right-[12%] -z-10 w-[78vw] text-brand-deep sm:-right-[5%] sm:w-[52vw] lg:w-[min(44vw,44rem)]" />
+      {mark && <BrandMark
+        className={cn(
+          "pointer-events-none absolute -z-10 text-brand",
+          "right-5 top-6 w-[24vw]",
+          tall ? "sm:-bottom-[14%] sm:-right-[5%] sm:top-auto sm:w-[42vw] lg:w-[min(38vw,38rem)]" : "sm:right-8 sm:top-[12%] sm:w-[26vw] lg:right-12 lg:w-[min(26vw,24rem)]",
+        )}
+      />}
 
       <div className="page-shell flex w-full flex-col justify-end pb-14 pt-20 sm:pb-18 lg:pb-20 lg:pt-28">
         {before}

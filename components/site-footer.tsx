@@ -8,9 +8,9 @@ const link = "underline-offset-4 hover:underline";
 
 export function SiteFooter() {
   return (
-    <footer className="on-brand">
+    <footer className="border-t border-border bg-background-secondary">
       <div className="page-shell">
-        <div className="grid gap-12 border-t border-border py-14 sm:py-20 md:grid-cols-[1.6fr_1fr_1fr]">
+        <div className="grid gap-12 py-14 sm:py-20 md:grid-cols-[1.6fr_1fr_1fr]">
           <div>
             <BrandLogo size="footer" />
             <p className="mt-6 max-w-sm text-base leading-7 text-text-secondary">

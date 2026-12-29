@@ -16,7 +16,7 @@ export function SiteHeader() {
   const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="on-brand sticky top-0 z-50">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       <div className="page-shell flex h-20 items-center justify-between">
         <BrandLogo />
         <nav aria-label="Primary navigation" className="hidden items-center gap-7 text-sm text-text-secondary md:flex">
@@ -45,7 +45,7 @@ export function SiteHeader() {
       <nav
         aria-label="Mobile navigation"
         className={cn(
-          "absolute inset-x-0 top-full z-50 border-b border-border bg-brand transition-[max-height,opacity,visibility] duration-300 ease-out md:hidden",
+          "absolute inset-x-0 top-full z-50 border-b border-border bg-background transition-[max-height,opacity,visibility] duration-300 ease-out md:hidden",
           // Tall enough for the bigger links, and scrolls instead of clipping on short phones.
           isOpen
             ? "max-h-[calc(100svh-5rem)] overflow-y-auto opacity-100"

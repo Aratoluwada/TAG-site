@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #120a1c;
-  --color-background-secondary: #1a1026;
-  --color-surface: #211432;
+  --color-background: #0c0a10;
+  --color-background-secondary: #131018;
+  --color-surface: #1a1622;
   --color-text-primary: #f5f5f5;
-  --color-text-secondary: #bfb3cd;
-  --color-brand: #8627ea;
-  --color-brand-deep: #7419d0;
-  --color-brand-soft: #c194ff;
+  --color-text-secondary: #b3adbc;
+  /* The one purple. Change this value to re-shade the whole site. */
+  --color-brand: #6b1fcc;
+  /* Lighter step of the same purple, for text on dark. */
+  --color-brand-soft: #9a5cf2;
   --color-border: rgb(255 255 255 / 15%);
   --spacing-section: clamp(5rem, 10vw, 10rem);
   --spacing-section-sm: clamp(3.5rem, 7vw, 6rem);
@@ -39,7 +40,7 @@
 @layer components {
   .page-shell { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12; }
 
-  .eyebrow { @apply text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-brand-soft; }
+  .eyebrow { @apply text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-text-secondary; }
 
   .section { padding-block: var(--spacing-section); }
 
@@ -49,24 +50,9 @@
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control border px-5 text-sm font-semibold tracking-[-0.01em] transition-colors duration-200 ease-out;
   }
 
-  .button-primary { @apply border-text-primary bg-text-primary text-background hover:border-brand hover:bg-brand hover:text-text-primary; }
+  .button-primary { @apply border-brand bg-brand text-white hover:border-white hover:bg-white hover:text-background; }
 
   .button-secondary { @apply border-white/45 bg-transparent text-text-primary hover:border-white hover:bg-white hover:text-background; }
-
-  .button-brand { @apply border-brand bg-brand text-white hover:border-white hover:bg-white hover:text-background; }
-
-  /* Solid purple block. Resets the text and line colours so everything inside stays readable. */
-  .on-brand {
-    --color-text-secondary: #f3e9ff;
-    --color-brand-soft: #f3e9ff;
-    --color-border: rgb(255 255 255 / 32%);
-    background-color: var(--color-brand);
-    color: var(--color-text-primary);
-  }
-
-  .on-brand .button-primary:hover { border-color: var(--color-background); background-color: var(--color-background); color: #fff; }
-
-  .on-brand :focus-visible { outline-color: #fff; }
 
   .skip-link { @apply fixed left-4 top-4 z-[60] -translate-y-24 rounded-control bg-white px-4 py-3 font-semibold text-background focus:translate-y-0; }
 
@@ -85,7 +71,7 @@
     overflow: hidden;
     border-radius: var(--radius-card);
     border: 1px solid var(--color-border);
-    background: #241536;
+    background: #1a1622;
     transition: border-color 300ms ease;
   }
 
@@ -117,8 +103,8 @@
 }
 
 @keyframes preview-pulse {
-  from { background-color: #241536; }
-  to { background-color: #33204b; }
+  from { background-color: #1a1622; }
+  to { background-color: #282233; }
 }
 
 @media (max-width: 639px) {
