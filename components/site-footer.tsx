@@ -1,30 +1,46 @@
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/brand-logo";
-import { buttonVariants } from "@/components/ui/button";
+import { contact, emailHref, whatsappHref } from "@/data/contact";
 import { navigation } from "@/data/navigation";
+
+const link = "underline-offset-4 hover:underline";
 
 export function SiteFooter() {
   return (
-    <footer className="panel">
-      <div className="page-shell grid gap-12 py-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <BrandLogo size="footer" />
-          <p className="mt-5 max-w-sm text-sm leading-6 text-text-secondary">
-            TAG is a digital development studio creating considered web experiences.
-          </p>
-        </div>
-        <div className="flex flex-col items-start gap-7 lg:items-end">
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-text-secondary">
-            {navigation.map((item) => (
-              <Link className="link" href={item.href} key={item.href}>{item.label}</Link>
-            ))}
+    <footer className="on-brand">
+      <div className="page-shell">
+        <div className="grid gap-12 border-t border-border py-14 sm:py-20 md:grid-cols-[1.6fr_1fr_1fr]">
+          <div>
+            <BrandLogo size="footer" />
+            <p className="mt-6 max-w-sm text-base leading-7 text-text-secondary">
+              TAG Studio builds websites and web platforms for schools, churches, businesses and people.
+            </p>
+          </div>
+          <nav aria-label="Footer navigation">
+            <p className="eyebrow">Pages</p>
+            <ul className="mt-5 space-y-3 text-text-primary">
+              {navigation.map((item) => (
+                <li key={item.href}><Link className={link} href={item.href}>{item.label}</Link></li>
+              ))}
+            </ul>
           </nav>
-          <Link className={buttonVariants({ variant: "secondary" })} href="/work">Explore our work</Link>
+          <div>
+            <p className="eyebrow">Talk to us</p>
+            <ul className="mt-5 space-y-3 text-text-primary">
+              <li><a className={link} href={whatsappHref} rel="noopener noreferrer" target="_blank">WhatsApp</a></li>
+              <li><a className={link} href={emailHref}>Email</a></li>
+              <li><a className={link} href={contact.linkedin} rel="noopener noreferrer" target="_blank">LinkedIn</a></li>
+            </ul>
+          </div>
         </div>
-      </div>
-      <div className="page-shell border-t border-border py-5 text-xs text-text-secondary">
-        © {new Date().getFullYear()} TAG. All rights reserved.
+        <div className="flex flex-col gap-4 border-t border-border py-6 text-sm text-text-secondary sm:flex-row sm:justify-between">
+          <p>© {new Date().getFullYear()} TAG Studio. All rights reserved.</p>
+          <div className="flex gap-6">
+            <Link className={link} href="/privacy">Privacy</Link>
+            <Link className={link} href="/terms">Terms</Link>
+          </div>
+        </div>
       </div>
     </footer>
   );

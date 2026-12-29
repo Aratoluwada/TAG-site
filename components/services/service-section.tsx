@@ -32,7 +32,7 @@ export function ServiceSection({ service, index }: { service: ServiceSectionData
       <div className="page-shell grid gap-12 py-20 sm:gap-16 sm:py-28 lg:grid-cols-12 lg:gap-12 lg:py-36">
         <motion.div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start" {...reveal()}>
           <div className="flex items-center gap-4">
-            <span className="font-display text-xs tracking-[0.14em] text-text-secondary">{service.number}</span>
+            <span className="font-display text-xs tracking-[0.14em] text-brand-soft">{service.number}</span>
             <span className="h-px w-8 bg-border" />
             <p className="eyebrow">Service</p>
           </div>
@@ -60,7 +60,7 @@ export function ServiceSection({ service, index }: { service: ServiceSectionData
             <ul aria-label={`${service.title}: what we can build`} className="mt-5 flex flex-wrap gap-2.5">
               {service.offerings.map((offering) => (
                 <li
-                  className="rounded-full border border-border px-4 py-2 text-sm text-text-primary/90 transition-colors duration-200 hover:border-brand/60"
+                  className="rounded-full border border-border px-4 py-2 text-sm text-text-primary/90"
                   key={offering}
                 >
                   {offering}
@@ -74,7 +74,7 @@ export function ServiceSection({ service, index }: { service: ServiceSectionData
             <ul className="mt-5 space-y-4">
               {service.who.map((line) => (
                 <li className="flex gap-4 text-base leading-7 text-text-secondary sm:text-lg sm:leading-8" key={line}>
-                  <span aria-hidden="true" className="mt-[0.85rem] h-px w-5 shrink-0 bg-brand sm:mt-4" />
+                  <span aria-hidden="true" className="mt-[0.85rem] h-px w-5 shrink-0 bg-brand-soft sm:mt-4" />
                   {line}
                 </li>
               ))}

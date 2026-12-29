@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { ProjectPreview } from "@/components/home/project-preview";
+import { ArrowOut } from "@/components/ui/icons";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
@@ -35,11 +35,11 @@ export function ProjectEntry({ project, index }: ProjectEntryProps) {
       transition={{ duration: reduceMotion ? 0 : 0.7, ease }}
     >
       <div className={cn("col-span-12 lg:col-span-10", offset && "lg:col-start-3")}>
-        <Link aria-label={`View ${project.name} case study`} className="project-preview-link group" href={project.href}>
-          <ProjectPreview image={project.image} name={project.name} visual={project.visual} />
-          <span className="project-preview-overlay" />
+        <Link aria-label={`View ${project.name}`} className="project-preview-link group" href={project.href}>
+          <ProjectPreview image={project.image} />
+          
           <span aria-hidden="true" className="project-preview-arrow">
-            <ArrowUpRight size={21} strokeWidth={1.5} />
+            <ArrowOut size={21} />
           </span>
         </Link>
 
@@ -84,8 +84,8 @@ export function ProjectEntry({ project, index }: ProjectEntryProps) {
             )}
 
             <Link className="project-link mt-8" href={project.href}>
-              View case study
-              <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.5} />
+              View project
+              <ArrowOut size={17} />
             </Link>
           </div>
         </div>

@@ -1,68 +1,25 @@
-"use client"
+const audiences = ["Schools", "Churches", "Businesses", "NGOs", "Startups", "Organizations", "Individuals"];
 
-import { motion } from "framer-motion"
-import { ArrowUpRight } from "lucide-react"
-
-const audiences = [
-  "Businesses",
-  "Schools",
-  "Churches",
-  "NGOs",
-  "Startups",
-  "Organizations",
-  "Individuals",
-]
-
+/** A full purple band in the middle of the page, so the colour carries between the hero and the close. */
 export function WhoWeBuildFor() {
   return (
-    <section className="border-t border-white/10 py-24 sm:py-32 lg:py-40">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mb-16 flex flex-col justify-between gap-8 lg:mb-24 lg:flex-row lg:items-end">
-          <div>
-            <p className="mb-6 text-xs font-medium uppercase tracking-[0.25em] text-purple-400">
-              Who we build for
-            </p>
-
-            <h2 className="max-w-3xl text-5xl font-bold tracking-[-0.015em] text-white sm:text-6xl lg:text-7xl">
-              YOUR WORLD.
-              <br />
-              <span className="text-white/35">DIGITALLY BUILT.</span>
-            </h2>
-          </div>
-
-          <p className="max-w-sm text-sm leading-7 text-white/45 lg:pb-2">
-            From ambitious individuals to growing organizations, we build
-            digital products for people with something worth putting online.
+    <section aria-labelledby="audience-title" className="on-brand">
+      <div className="page-shell grid gap-12 py-20 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-36">
+        <div>
+          <p className="eyebrow" id="audience-title">Who we build for</p>
+          <p className="mt-6 max-w-sm text-base leading-7 text-text-secondary sm:text-lg sm:leading-8">
+            If people need to find you, trust you or get something done with you online, we can help.
           </p>
         </div>
-
-        <div className="border-t border-white/10">
+        <ul className="flex flex-wrap gap-x-5 font-display text-[clamp(2.4rem,11vw,4rem)] font-bold leading-[1.02] tracking-[-0.03em] text-text-primary lg:text-[clamp(3.5rem,6vw,6rem)]">
           {audiences.map((audience, index) => (
-            <motion.div
-              key={audience}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="group flex items-center justify-between border-b border-white/10 py-7 sm:py-9"
-            >
-              <div className="flex items-center gap-5 sm:gap-8">
-                <span className="font-mono text-xs text-white/25">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
-                <h3 className="text-2xl font-bold tracking-[-0.015em] text-white transition-transform duration-300 group-hover:translate-x-2 sm:text-4xl lg:text-5xl">
-                  {audience}
-                </h3>
-              </div>
-
-              <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white/25 transition-all duration-300 group-hover:border-purple-400/50 group-hover:bg-purple-500/10 group-hover:text-purple-400">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </motion.div>
+            <li key={audience}>
+              {audience}
+              {index < audiences.length - 1 ? "," : "."}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
-  )
+  );
 }

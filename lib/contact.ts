@@ -75,7 +75,7 @@ export function buildEmail(input: ContactInput) {
     "Message:",
     input.message,
     "",
-    "Sent from the TAG website contact form. Hit reply to answer them directly.",
+    "Sent from the TAG Studio website contact form. Hit reply to answer them directly.",
   ].join("\n");
 
   return { subject, text: body };
@@ -124,7 +124,7 @@ export async function handleContact(request: Request, env: Env = process.env, fe
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: env.CONTACT_FROM_EMAIL || "TAG Website <onboarding@resend.dev>",
+        from: env.CONTACT_FROM_EMAIL || "TAG Studio website <onboarding@resend.dev>",
         to: [env.CONTACT_TO_EMAIL || contact.email],
         reply_to: result.value.email,
         subject,

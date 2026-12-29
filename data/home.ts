@@ -1,9 +1,3 @@
-export const stats = [
-  { value: "20+", label: "Projects shipped" },
-  { value: "12+", label: "Brands served" },
-  { value: "99%", label: "Client satisfaction" },
-  { value: "∞", label: "Ideas explored" },
-] as const;
 
 export const services = [
   {

@@ -32,7 +32,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   return (
-    <main>
+    <main id="main">
       <CaseStudy next={getNextProject(project.slug)} project={project} />
       <FinalCta />
     </main>

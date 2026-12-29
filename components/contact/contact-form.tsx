@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
+import { ArrowOut } from "@/components/ui/icons";
 import { contact, emailHref, whatsappHref } from "@/data/contact";
 import { contactServices, limits, validateContact, type ContactErrors } from "@/lib/contact";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,7 @@ import { cn } from "@/lib/utils";
 type Status = "idle" | "sending" | "success" | "error";
 
 const field =
-  "mt-3 block w-full rounded-control border bg-background px-4 py-3.5 text-base text-text-primary placeholder:text-text-secondary/60 transition-colors duration-200 hover:border-white/25 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40";
+  "mt-3 block w-full rounded-control border bg-background px-4 py-3.5 text-base text-text-primary placeholder:text-text-secondary/60 transition-colors duration-200 hover:border-white/25 focus:border-brand-soft focus:outline-none focus:ring-2 focus:ring-brand";
 
 const fieldOrder = ["name", "email", "services", "message"] as const;
 
@@ -109,7 +110,7 @@ export function ContactForm() {
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a className="button button-primary" href={whatsappHref} rel="noopener noreferrer" target="_blank">
-              Open WhatsApp <span aria-hidden="true">↗</span>
+              Open WhatsApp <ArrowOut size={16} />
             </a>
             <button className="button button-secondary" onClick={() => setStatus("idle")} type="button">
               Send another message
@@ -195,7 +196,7 @@ export function ContactForm() {
                   />
                   <span
                     className={cn(
-                      "block rounded-full border px-4 py-3 text-sm text-text-primary/90 transition-colors duration-200 hover:border-white/30 peer-checked:border-brand peer-checked:bg-brand/15 peer-checked:text-text-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-brand",
+                      "block rounded-full border px-4 py-3 text-sm text-text-primary/90 transition-colors duration-200 hover:border-white/30 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-text-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-brand",
                       errors.services ? "border-red-400/70" : "border-border",
                     )}
                   >
@@ -233,11 +234,11 @@ export function ContactForm() {
               <p className="font-semibold">We couldn&apos;t send that just now.</p>
               <p className="mt-2 text-text-secondary">
                 Your message is still here, so you can try again. Or reach us directly:{" "}
-                <a className="text-text-primary underline underline-offset-4 hover:text-brand [overflow-wrap:anywhere]" href={emailHref}>
+                <a className="text-text-primary underline underline-offset-4 hover:text-brand-soft [overflow-wrap:anywhere]" href={emailHref}>
                   {contact.email}
                 </a>{" "}
                 or{" "}
-                <a className="text-text-primary underline underline-offset-4 hover:text-brand" href={whatsappHref} rel="noopener noreferrer" target="_blank">
+                <a className="text-text-primary underline underline-offset-4 hover:text-brand-soft" href={whatsappHref} rel="noopener noreferrer" target="_blank">
                   WhatsApp
                 </a>
                 .
@@ -252,7 +253,7 @@ export function ContactForm() {
               disabled={sending}
               type="submit"
             >
-              {sending ? "Sending…" : "Send message"} {!sending && <span aria-hidden="true">↗</span>}
+              {sending ? "Sending…" : "Send message"} {!sending && <ArrowOut size={16} />}
             </Button>
             <p className="text-sm text-text-secondary">We&apos;ll reply to the email you give us.</p>
           </div>

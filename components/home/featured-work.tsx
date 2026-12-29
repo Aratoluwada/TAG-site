@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
 import { ProjectPreview } from "@/components/home/project-preview";
-import { projects } from "@/data/projects";
+import { buttonVariants } from "@/components/ui/button";
+import { ArrowOut } from "@/components/ui/icons";
+import { featuredProjects, projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 const revealTransition = { duration: 0.7, ease: [0.16, 1, 0.3, 1] } as const;
@@ -14,7 +15,7 @@ export function FeaturedWork() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section aria-labelledby="featured-work-title" className="section panel overflow-hidden">
+    <section aria-labelledby="featured-work-title" className="section overflow-hidden">
       <div className="page-shell">
         <motion.div
           className="max-w-4xl"
@@ -33,17 +34,20 @@ export function FeaturedWork() {
             SPEAKS.
           </h2>
           <p className="mt-8 max-w-xl text-base leading-7 text-text-secondary sm:mt-10 sm:text-lg sm:leading-8">
-            Digital experiences built for businesses, organizations, and people with something meaningful to put into the world.
+            A few of the sites and products we have designed and built. Every screenshot is the real thing.
           </p>
         </motion.div>
 
         <div className="mt-20 space-y-24 sm:mt-28 sm:space-y-36 lg:mt-36 lg:space-y-44">
-          {projects.map((project, index) => {
+          {featuredProjects.map((project, index) => {
             const reversed = index % 2 === 1;
 
             return (
               <motion.article
-                className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(19rem,0.65fr)] lg:items-center lg:gap-16 xl:gap-24"
+                className={cn(
+                  "grid gap-8 lg:items-center lg:gap-16 xl:gap-24",
+                  reversed ? "lg:grid-cols-[minmax(19rem,0.65fr)_minmax(0,1.35fr)]" : "lg:grid-cols-[minmax(0,1.35fr)_minmax(19rem,0.65fr)]",
+                )}
                 initial={reduceMotion ? false : { opacity: 0, y: 28 }}
                 key={project.slug}
                 transition={{ ...revealTransition, delay: reduceMotion ? 0 : 0.04 }}
@@ -55,10 +59,10 @@ export function FeaturedWork() {
                   className={cn("project-preview-link group", reversed && "lg:order-2")}
                   href={project.href}
                 >
-                  <ProjectPreview image={project.image} name={project.name} visual={project.visual} />
-                  <span className="project-preview-overlay" />
+                  <ProjectPreview image={project.image} />
+                  
                   <span aria-hidden="true" className="project-preview-arrow">
-                    <ArrowUpRight size={21} strokeWidth={1.5} />
+                    <ArrowOut size={21} />
                   </span>
                 </Link>
 
@@ -87,7 +91,7 @@ export function FeaturedWork() {
 
                   <Link className="project-link mt-8" href={project.href}>
                     View project
-                    <ArrowUpRight aria-hidden="true" size={17} strokeWidth={1.5} />
+                    <ArrowOut size={17} />
                   </Link>
                 </div>
               </motion.article>
@@ -102,11 +106,8 @@ export function FeaturedWork() {
           viewport={{ once: true, amount: 0.5 }}
           whileInView={{ opacity: 1 }}
         >
-          <Link className="group inline-flex items-center gap-3 font-display text-base font-semibold uppercase tracking-[-0.01em] text-text-primary transition-colors duration-200 hover:text-brand" href="/work">
-            View all work
-            <span className="transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1">
-              <ArrowUpRight aria-hidden="true" size={19} strokeWidth={1.5} />
-            </span>
+          <Link className={buttonVariants({ variant: "brand" })} href="/work">
+            View all {projects.length} projects <ArrowOut size={16} />
           </Link>
         </motion.div>
       </div>

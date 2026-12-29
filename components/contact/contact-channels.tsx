@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 
+import { ArrowOut } from "@/components/ui/icons";
 import { contact, emailHref, whatsappHref } from "@/data/contact";
 
 const channels = [
@@ -67,7 +67,7 @@ export function ContactChannels() {
                 aria-hidden="true"
                 className="grid size-11 shrink-0 place-items-center rounded-control border border-border text-text-secondary transition-[background-color,border-color,color] duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-text-primary"
               >
-                <ArrowUpRight size={19} strokeWidth={1.5} />
+                <ArrowOut size={19} />
               </span>
             </a>
           </motion.li>

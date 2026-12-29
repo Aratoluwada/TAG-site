@@ -6,12 +6,12 @@ import { ContactHero } from "@/components/contact/contact-hero";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Start a project with TAG. Send us the details, or reach us directly on WhatsApp, email or LinkedIn.",
+  description: "Start a project with TAG Studio. Send us the details, or reach us directly on WhatsApp, email or LinkedIn.",
 };
 
 export default function ContactPage() {
   return (
-    <main>
+    <main id="main">
       <ContactHero />
 
       <section aria-label="Get in touch" className="panel">

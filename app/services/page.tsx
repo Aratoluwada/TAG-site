@@ -8,17 +8,17 @@ import { serviceSections } from "@/data/services";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "What TAG builds: websites, web platforms, digital experiences and brand systems for businesses, schools, churches and organizations.",
+    "What TAG Studio builds: websites, web platforms, digital experiences and brand systems for businesses, schools, churches and organizations.",
 };
 
 export default function ServicesPage() {
   return (
-    <main>
+    <main id="main">
       <ServicesHero />
       {serviceSections.map((service, index) => (
         <ServiceSection index={index} key={service.id} service={service} />
       ))}
-      <FinalCta title={["HAVE SOMETHING", "WORTH BUILDING?"]} />
+      <FinalCta title={["Have something", "worth building?"]} />
     </main>
   );
 }

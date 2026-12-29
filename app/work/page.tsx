@@ -8,12 +8,12 @@ import { projects } from "@/data/projects";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Selected work from TAG: websites, platforms and digital experiences built for ambitious people and organizations.",
+    "Selected work from TAG Studio: websites, platforms and digital experiences built for ambitious people and organizations.",
 };
 
 export default function WorkPage() {
   return (
-    <main>
+    <main id="main">
       <WorkHero projectCount={projects.length} />
       <WorkCollection />
       <FinalCta />

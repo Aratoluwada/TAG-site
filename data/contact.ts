@@ -5,7 +5,7 @@ export const contact = {
     display: "+234 703 305 9736",
     /** wa.me wants the number in international format with no "+", spaces or dashes. */
     number: "2347033059736",
-    message: "Hi TAG, I'd like to talk about a project.",
+    message: "Hi TAG Studio, I'd like to talk about a project.",
   },
   linkedin: "https://www.linkedin.com/in/aratoluwada-toluwade-64b559350",
 } as const;
