@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
-import { BrandMark } from "@/components/brand-logo";
 import { cn } from "@/lib/utils";
 
 const reveal = (delay: number) => ({
@@ -19,27 +18,17 @@ type BrandHeroProps = {
   title: readonly string[];
   /** Home fills the screen; inner pages are shorter. */
   tall?: boolean;
-  /** Project pages turn the mark off so long titles stay clear. */
-  mark?: boolean;
   before?: ReactNode;
   children?: ReactNode;
 };
 
-/** Opens every page: dark, with the TAG mark in brand purple cropped into the corner. */
-export function BrandHero({ id, eyebrow, title, tall = false, mark = true, before, children }: BrandHeroProps) {
+/** The large heading that opens every page. */
+export function BrandHero({ id, eyebrow, title, tall = false, before, children }: BrandHeroProps) {
   return (
     <section
       aria-labelledby={id}
-      className={cn("relative isolate flex overflow-hidden", tall ? "min-h-[calc(100svh-5rem)]" : "min-h-[calc(74svh-5rem)]")}
+      className={cn("flex", tall ? "min-h-[calc(100svh-5rem)]" : "min-h-[calc(74svh-5rem)]")}
     >
-      {mark && <BrandMark
-        className={cn(
-          "pointer-events-none absolute -z-10 text-brand",
-          "right-5 top-6 w-[24vw]",
-          tall ? "sm:-bottom-[14%] sm:-right-[5%] sm:top-auto sm:w-[42vw] lg:w-[min(38vw,38rem)]" : "sm:right-8 sm:top-[12%] sm:w-[26vw] lg:right-12 lg:w-[min(26vw,24rem)]",
-        )}
-      />}
-
       <div className="page-shell flex w-full flex-col justify-end pb-14 pt-20 sm:pb-18 lg:pb-20 lg:pt-28">
         {before}
         <motion.p className="eyebrow mb-7" {...reveal(0.04)}>{eyebrow}</motion.p>
