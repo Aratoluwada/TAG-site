@@ -13,7 +13,7 @@ type RevealTextProps = {
   lines: readonly string[];
   /** Play on page load instead of when scrolled into view. */
   onLoad?: boolean;
-  /** Index of a line to set in purple. */
+  /** Index of a line to set in the accent colour. */
   accent?: number;
 };
 

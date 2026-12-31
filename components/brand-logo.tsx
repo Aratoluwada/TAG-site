@@ -23,10 +23,10 @@ type BrandLogoProps = {
   size?: "header" | "footer";
 };
 
-/** Mark plus wordmark, in white. */
+/** Mark plus wordmark, in bone. */
 export function BrandLogo({ className, size = "header" }: BrandLogoProps) {
   return (
-    <PageLink aria-label="TAG Studio home" className={cn("inline-flex shrink-0 items-center text-white", className)} href="/">
+    <PageLink aria-label="TAG Studio home" className={cn("inline-flex shrink-0 items-center text-text-primary", className)} href="/">
       <svg
         aria-hidden="true"
         className={cn("w-auto", size === "footer" ? "h-16 sm:h-20" : "h-9 sm:h-10")}

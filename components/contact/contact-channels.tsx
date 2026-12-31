@@ -65,7 +65,7 @@ export function ContactChannels() {
               </span>
               <span
                 aria-hidden="true"
-                className="grid size-11 shrink-0 place-items-center rounded-control border border-border text-text-secondary transition-[background-color,border-color,color] duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-text-primary"
+                className="grid size-11 shrink-0 place-items-center rounded-control border border-border text-text-secondary transition-[background-color,border-color,color] duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-background"
               >
                 <ArrowOut size={19} />
               </span>

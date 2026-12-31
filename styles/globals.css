@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0c0a10;
-  --color-background-secondary: #131018;
-  --color-surface: #1a1622;
-  --color-text-primary: #f5f5f5;
-  --color-text-secondary: #b3adbc;
-  /* The one purple. Change this value to re-shade the whole site. */
-  --color-brand: #6b1fcc;
-  /* Lighter step of the same purple, for text on dark. */
-  --color-brand-soft: #9a5cf2;
-  --color-border: rgb(255 255 255 / 15%);
+  --color-background: #12100e;
+  --color-background-secondary: #191613;
+  --color-surface: #221e1a;
+  --color-text-primary: #f1eadd;
+  --color-text-secondary: #b8af9f;
+  /* Vermilion, the one accent. Put dark text on it: bone or white is too faint to read. */
+  --color-brand: #f0441f;
+  /* The same accent for text and thin lines on dark. Kept separate in case a shade needs more contrast. */
+  --color-brand-soft: #f0441f;
+  --color-border: rgb(241 234 221 / 15%);
   --spacing-section: clamp(5rem, 10vw, 10rem);
   --spacing-section-sm: clamp(3.5rem, 7vw, 6rem);
   --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
@@ -27,7 +27,7 @@
 
   body { @apply min-h-screen bg-background font-sans text-text-primary antialiased; }
 
-  ::selection { @apply bg-brand text-text-primary; }
+  ::selection { @apply bg-brand text-background; }
 
   :focus-visible { @apply outline-2 outline-offset-4 outline-brand-soft; }
 
@@ -50,11 +50,11 @@
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-control border px-5 text-sm font-semibold tracking-[-0.01em] transition-colors duration-200 ease-out;
   }
 
-  .button-primary { @apply border-brand bg-brand text-white hover:border-white hover:bg-white hover:text-background; }
+  .button-primary { @apply border-brand bg-brand text-background hover:border-text-primary hover:bg-text-primary; }
 
-  .button-secondary { @apply border-white/45 bg-transparent text-text-primary hover:border-white hover:bg-white hover:text-background; }
+  .button-secondary { @apply border-text-primary/45 bg-transparent text-text-primary hover:border-text-primary hover:bg-text-primary hover:text-background; }
 
-  .skip-link { @apply fixed left-4 top-4 z-[60] -translate-y-24 rounded-control bg-white px-4 py-3 font-semibold text-background focus:translate-y-0; }
+  .skip-link { @apply fixed left-4 top-4 z-[60] -translate-y-24 rounded-control bg-text-primary px-4 py-3 font-semibold text-background focus:translate-y-0; }
 
   .button-sm { @apply min-h-10 px-4 text-xs; }
 
@@ -71,7 +71,7 @@
     overflow: hidden;
     border-radius: var(--radius-card);
     border: 1px solid var(--color-border);
-    background: #1a1622;
+    background: #221e1a;
     transition: border-color 300ms ease;
   }
 
@@ -94,7 +94,7 @@
     place-items: center;
     border-radius: 0.875rem;
     background: var(--color-brand);
-    color: #fff;
+    color: var(--color-background);
   }
 
   .display-title {
@@ -125,7 +125,7 @@
   .stack-card {
     margin-bottom: 1rem;
     overflow: hidden;
-    border: 1px solid rgb(255 255 255 / 14%);
+    border: 1px solid rgb(241 234 221 / 14%);
     border-radius: var(--radius-panel);
     transform-origin: top center;
   }
@@ -174,8 +174,8 @@
 ::view-transition-old(project-image), ::view-transition-new(project-image) { height: 100%; object-fit: cover; object-position: top; }
 
 @keyframes preview-pulse {
-  from { background-color: #1a1622; }
-  to { background-color: #282233; }
+  from { background-color: #221e1a; }
+  to { background-color: #332d27; }
 }
 
 @media (max-width: 639px) {

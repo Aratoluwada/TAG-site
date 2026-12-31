@@ -25,7 +25,7 @@ export function ProcessSection() {
   );
 }
 
-/** Lights up, and its line fills with purple, as it reaches the middle of the screen. */
+/** Lights up, and its line fills with the accent colour, as it reaches the middle of the screen. */
 function Step({ title, body }: { title: string; body: string }) {
   const ref = useRef<HTMLLIElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "start 0.5"] });

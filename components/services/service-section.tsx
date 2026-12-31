@@ -74,7 +74,7 @@ export function ServiceSection({ service, index }: { service: ServiceSectionData
             <ul className="mt-5 space-y-4">
               {service.who.map((line) => (
                 <li className="flex gap-4 text-base leading-7 text-text-secondary sm:text-lg sm:leading-8" key={line}>
-                  <span aria-hidden="true" className="mt-[0.85rem] h-px w-5 shrink-0 bg-brand-soft sm:mt-4" />
+                  <span aria-hidden="true" className="mt-[0.85rem] h-px w-5 shrink-0 bg-text-secondary sm:mt-4" />
                   {line}
                 </li>
               ))}

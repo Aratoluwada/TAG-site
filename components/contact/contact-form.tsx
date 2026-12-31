@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 type Status = "idle" | "sending" | "success" | "error";
 
 const field =
-  "mt-3 block w-full rounded-control border bg-background px-4 py-3.5 text-base text-text-primary placeholder:text-text-secondary/60 transition-colors duration-200 hover:border-white/25 focus:border-brand-soft focus:outline-none focus:ring-2 focus:ring-brand";
+  "mt-3 block w-full rounded-control border bg-background px-4 py-3.5 text-base text-text-primary placeholder:text-text-secondary/60 transition-colors duration-200 hover:border-text-primary/25 focus:border-text-primary focus:outline-none focus:ring-2 focus:ring-text-primary/40";
 
 /** One question at a time. Each step lists the fields it checks before moving on. */
 const steps = [
@@ -184,7 +184,7 @@ export function ContactForm() {
                   />
                   <span
                     className={cn(
-                      "block rounded-full border px-5 py-3.5 text-base text-text-primary/90 transition-colors duration-200 hover:border-white/30 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-text-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-brand",
+                      "block rounded-full border px-5 py-3.5 text-base text-text-primary/90 transition-colors duration-200 hover:border-text-primary/30 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-background peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-brand",
                       errors.services ? "border-red-400/70" : "border-border",
                     )}
                   >

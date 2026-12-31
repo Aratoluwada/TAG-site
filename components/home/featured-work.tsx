@@ -49,14 +49,14 @@ function StackCard({ project, index, progress }: { project: Project; index: numb
     <motion.li className="stack-card" style={{ scale, backgroundColor: project.tone, "--stack-index": index } as never}>
       <PageLink aria-label={`View ${project.name}`} className="stack-card-link" href={project.href}>
         <div className="flex flex-col justify-between gap-6 lg:py-4">
-          <p className="text-sm font-semibold text-white/80">{project.category}</p>
+          <p className="text-sm font-semibold text-text-primary/80">{project.category}</p>
           <div>
-            <h3 className="font-display text-[clamp(2rem,9vw,3.25rem)] font-semibold uppercase leading-[0.95] tracking-[-0.015em] text-white lg:text-[clamp(2.75rem,4.6vw,4.75rem)]">
+            <h3 className="font-display text-[clamp(2rem,9vw,3.25rem)] font-semibold uppercase leading-[0.95] tracking-[-0.015em] text-text-primary lg:text-[clamp(2.75rem,4.6vw,4.75rem)]">
               {project.name}
             </h3>
-            <p className="mt-4 max-w-md text-base leading-7 text-white/80 lg:mt-6 lg:text-lg lg:leading-8">{project.description}</p>
+            <p className="mt-4 max-w-md text-base leading-7 text-text-primary/80 lg:mt-6 lg:text-lg lg:leading-8">{project.description}</p>
           </div>
-          <span className="hidden items-center gap-2 font-semibold text-white lg:inline-flex">
+          <span className="hidden items-center gap-2 font-semibold text-text-primary lg:inline-flex">
             View project <ArrowOut size={18} />
           </span>
         </div>

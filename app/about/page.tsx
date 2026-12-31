@@ -73,7 +73,7 @@ export default function AboutPage() {
           <ul className="mt-14 grid gap-6 sm:mt-20 sm:grid-cols-2">
             {team.map((member) => (
               <li className="card flex items-center gap-6 p-6 sm:gap-8 sm:p-8" key={member.name ?? member.role}>
-                <span className="grid size-20 shrink-0 place-items-center rounded-control bg-brand text-white sm:size-28">
+                <span className="grid size-20 shrink-0 place-items-center rounded-control bg-brand text-background sm:size-28">
                   <BrandMark className="size-10 sm:size-14" />
                 </span>
                 <div>
